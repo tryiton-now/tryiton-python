@@ -6,6 +6,8 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-03
+
 ### Added
 
 - `start_live_session(providers=...)`: what the browser client can play, `"decart"` included. Live sessions now have the Vidu
@@ -88,7 +90,9 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 - Initial release: clothing/accessory, hairstyle and tattoo try-on, `get_status`, `get_credits` and the
   `wait_for_result` polling helper.
 
-[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.1.0...HEAD
+[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.2.0...v2.3.0
+[2.2.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.0.0...v2.1.0
 [2.0.0]: https://github.com/tryiton-now/tryiton-python/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/tryiton-now/tryiton-python/compare/v1.0.0...v1.1.0
