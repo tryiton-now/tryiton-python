@@ -267,6 +267,7 @@ class TryItOn:
         max_seconds: Optional[int] = None,
         end_user_id: Optional[str] = None,
         allowed_origin: Optional[str] = None,
+        providers: Optional[List[str]] = None,
     ) -> LiveSessionStart:
         """Start a live session for one end user. Holds the first credit.
 
@@ -279,13 +280,18 @@ class TryItOn:
         session (10 to the account's maxSeconds). `end_user_id` is your id for
         the end user: one stream per end user, a restart ends the previous one.
         `allowed_origin` locks the media token to your site, e.g.
-        "https://shop.example.com".
+        "https://shop.example.com". `providers` is what the browser client
+        can play, "decart" included. Left out, the session starts on Decart
+        with the Vidu backup during connect. ``["decart", "vidu"]``
+        (tryiton-live 0.4+) may also start on Vidu while Decart is down.
+        ``["decart"]``: Decart only, no backup.
         """
         body = {
             "garment_id": garment_id,
             "max_seconds": max_seconds,
             "end_user_id": end_user_id,
             "allowed_origin": allowed_origin,
+            "providers": providers,
         }
         return cast(LiveSessionStart, self._request("POST", "/live/sessions", body))
 

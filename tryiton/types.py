@@ -68,12 +68,29 @@ class LiveSessionGarment(LiveGarment):
     input: Optional[LiveGarmentInput]
 
 
-class LiveConnection(TypedDict):
+class LiveViduRtc(TypedDict):
+    token: str
+    userId: str
+
+
+class LiveViduConnection(TypedDict):
+    """The RTC channel the browser joins on Vidu."""
+
+    rtc: LiveViduRtc
+    renderUid: str
+
+
+class _LiveConnectionBase(TypedDict):
+    provider: str  # "decart" | "vidu"
+    model: str
+    token: Optional[str]  # None on Vidu
+
+
+class LiveConnection(_LiveConnectionBase, total=False):
     """Media-provider connection details for the end user's browser."""
 
-    provider: str
-    model: str
-    token: str
+    vidu: LiveViduConnection  # Vidu only
+    backup: Optional[str]  # "vidu" when a Decart session may switch to the Vidu backup
 
 
 class LiveSession(TypedDict):
