@@ -17,6 +17,7 @@ from .types import (
     LiveSessionGarment,
     LiveConnection,
     LiveSession,
+    LiveSessionPage,
     LiveSessionStart,
 )
 
@@ -32,7 +33,8 @@ __all__ = [
     "LiveSessionGarment",
     "LiveConnection",
     "LiveSession",
+    "LiveSessionPage",
     "LiveSessionStart",
 ]
 # Single source of the SDK version (sent in the User-Agent); keep it equal to pyproject.toml.
-__version__ = "2.3.0"
+__version__ = "2.4.0"
