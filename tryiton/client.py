@@ -5,11 +5,11 @@ from __future__ import annotations
 import time
 import warnings
 from typing import Any, Dict, List, Optional, cast
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 import requests
 
-from .types import Credits, LiveConfig, LiveGarment, LiveSession, LiveSessionStart, Status
+from .types import Credits, LiveConfig, LiveGarment, LiveSession, LiveSessionPage, LiveSessionStart, Status
 
 DEFAULT_BASE_URL = "https://tryiton.now/api/v1"
 
@@ -300,6 +300,39 @@ class TryItOn:
         data = self._request("GET", f"/live/sessions/{quote(session_id, safe='')}")
         return cast(LiveSession, data["session"])
 
+    def list_live_sessions(
+        self,
+        *,
+        limit: Optional[int] = None,
+        cursor: Optional[str] = None,
+        status: Optional[str] = None,
+        end_reason: Optional[str] = None,
+        api_key_id: Optional[str] = None,
+        refunded: Optional[bool] = None,
+    ) -> LiveSessionPage:
+        """Your API live sessions, newest first, one page at a time.
+
+        Returns ``{"sessions": [...], "nextCursor": ...}``. Pass ``nextCursor``
+        as `cursor` for the next (older) page; it is None on the last one.
+
+        All filters are optional. `limit` is 1-100 (the API defaults to 20).
+        `status` is "active" or "ended". `end_reason` is e.g. "user", "error",
+        "out_of_credits" or "time_limit". `api_key_id` keeps the sessions
+        started with that key. `refunded=True` keeps only refunded sessions
+        (False doesn't filter).
+        """
+        query = {
+            "limit": limit,
+            "cursor": cursor,
+            "status": status,
+            "end_reason": end_reason,
+            "api_key_id": api_key_id,
+            # refunded=false doesn't filter, so only True is sent.
+            "refunded": "true" if refunded is True else None,
+        }
+        data = self._request("GET", f"/live/sessions{_query_string(query)}")
+        return cast(LiveSessionPage, {k: v for k, v in data.items() if k != "ok"})
+
     def stop_live_session(self, session_id: str) -> LiveSession:
         """End a live session from your server (e.g. the user left). Idempotent.
 
@@ -368,6 +401,13 @@ class TryItOn:
             )
 
         return data
+
+
+def _query_string(params: Dict[str, Any]) -> str:
+    """``?a=1&b=2`` from the params that are set, keys sorted (the order every TryItOn
+    SDK sends), or "" when none is."""
+    pairs = sorted((k, str(v)) for k, v in params.items() if v is not None)
+    return f"?{urlencode(pairs)}" if pairs else ""
 
 
 def _job_failure(error: Any) -> TryItOnError:

@@ -100,10 +100,21 @@ class LiveSession(TypedDict):
     status: str  # "active" | "ended"
     endReason: Optional[str]
     seconds: int
-    creditsCharged: int
+    creditsCharged: int  # what was charged; a refund doesn't change it
     endUserId: Optional[str]
+    apiKeyId: Optional[str]  # the API key that started the session
+    # True when the held credit was given back for a failed connect, or support refunded the session.
+    refunded: bool
+    creditsRefunded: int  # credits support refunded by hand; 0 otherwise
     createdAt: str  # ISO 8601
     endedAt: Optional[str]
+
+
+class LiveSessionPage(TypedDict):
+    """One page of ``GET /live/sessions``, newest first."""
+
+    sessions: List[LiveSession]
+    nextCursor: Optional[str]  # pass as `cursor` for the next (older) page; None on the last page
 
 
 class LiveSessionStart(TypedDict):
@@ -128,5 +139,6 @@ __all__ = [
     "LiveSessionGarment",
     "LiveConnection",
     "LiveSession",
+    "LiveSessionPage",
     "LiveSessionStart",
 ]
