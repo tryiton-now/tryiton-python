@@ -86,7 +86,7 @@ start = client.start_live_session(
     allowed_origin="https://shop.example.com",  # locks the media token to your site
 )
 
-client.get_live_session(start["session"]["id"])   # {"status", "seconds", "creditsCharged", ...}
+client.get_live_session(start["session"]["id"])   # {"status", "seconds", "creditsCharged", "refunded", ...}
 client.stop_live_session(start["session"]["id"])  # end it from your server
 client.get_live_config()                          # {"enabled", "secondsPerCredit", "maxSeconds", ...}
 ```
@@ -130,6 +130,26 @@ next_outfit = client.prepare_live_outfit([jacket["id"], trousers["id"], shoes["i
 
 `prepare_live_outfit` also takes `instructions` and `enhance_prompt`, as above.
 
+### Session history
+
+List your sessions, newest first, for usage reports or billing checks. Every session carries `creditsCharged`,
+`refunded` (the held credit was given back for a failed connect, or support refunded it), `creditsRefunded` (credits
+support refunded by hand) and `apiKeyId` (the key that started it).
+
+```python
+cursor = None
+while True:
+    page = client.list_live_sessions(limit=100, status="ended", cursor=cursor)
+    for s in page["sessions"]:
+        print(s["id"], s["endReason"], s["creditsCharged"], s["refunded"])
+    cursor = page["nextCursor"]
+    if cursor is None:
+        break
+```
+
+Filters (all optional keywords): `limit` (1-100, default 20), `cursor`, `status` (`"active"` | `"ended"`),
+`end_reason`, `api_key_id` and `refunded=True` (only refunded sessions).
+
 ## Error handling
 
 All failures raise `TryItOnError`, which carries the HTTP status code and the API error name.
@@ -146,7 +166,7 @@ except TryItOnError as err:
 ## Typing
 
 The package ships `py.typed`. `get_status` and `get_credits` return the `Status` and `Credits` dataclasses. The live
-methods return plain dicts typed as `TypedDict`s (`LiveConfig`, `LiveGarment`, `LiveSession`, `LiveSessionStart`),
+methods return plain dicts typed as `TypedDict`s (`LiveConfig`, `LiveGarment`, `LiveSession`, `LiveSessionPage`, `LiveSessionStart`),
 all importable from `tryiton`.
 
 ## Notes
