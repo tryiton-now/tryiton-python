@@ -6,6 +6,12 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-04
+
+### Changed
+
+- README: a try-on hero image (shopper photo + product image to result) and the live try-on loop. No code changes.
+
 ## [2.5.0] - 2026-12-04
 
 ### Added
@@ -111,7 +117,9 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 - Initial release: clothing/accessory, hairstyle and tattoo try-on, `get_status`, `get_credits` and the
   `wait_for_result` polling helper.
 
-[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.1...HEAD
+[2.5.1]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.0...v2.5.1
+[2.5.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.3.0...v2.4.0
 [2.3.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.2.0...v2.3.0
 [2.2.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.1.0...v2.2.0
