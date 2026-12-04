@@ -6,6 +6,12 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 
 ## [Unreleased]
 
+## [2.5.2] - 2026-12-04
+
+### Changed
+
+- No code changes. Richer package keywords and description, and README diagrams for the job lifecycle and live try-on.
+
 ## [2.5.1] - 2026-12-04
 
 ### Changed
@@ -117,7 +123,8 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 - Initial release: clothing/accessory, hairstyle and tattoo try-on, `get_status`, `get_credits` and the
   `wait_for_result` polling helper.
 
-[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.1...HEAD
+[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.2...HEAD
+[2.5.2]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.1...v2.5.2
 [2.5.1]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.0...v2.5.1
 [2.5.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.4.0...v2.5.0
 [2.4.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.3.0...v2.4.0
