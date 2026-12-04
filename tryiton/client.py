@@ -281,10 +281,11 @@ class TryItOn:
         the end user: one stream per end user, a restart ends the previous one.
         `allowed_origin` locks the media token to your site, e.g.
         "https://shop.example.com". `providers` is what the browser client
-        can play, "decart" included. Left out, the session starts on Decart
-        with the Vidu backup during connect. ``["decart", "vidu"]``
-        (tryiton-live 0.4+) may also start on Vidu while Decart is down.
-        ``["decart"]``: Decart only, no backup.
+        can play, "decart" (the primary stream) included. Left out, the
+        session starts on the primary stream with the backup ("vidu") during
+        connect. ``["decart", "vidu"]`` (tryiton-live 0.4+) may also start on
+        the backup while the primary stream is down. ``["decart"]``: primary
+        stream only, no backup.
         """
         body = {
             "garment_id": garment_id,

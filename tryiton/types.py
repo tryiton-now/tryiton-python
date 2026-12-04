@@ -8,7 +8,7 @@ mirror the backend's JSON (camelCase keys) and may gain keys in later API versio
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import List, Optional, TypedDict
+from typing import Any, Dict, List, Optional, TypedDict
 
 
 @dataclass
@@ -74,7 +74,7 @@ class LiveViduRtc(TypedDict):
 
 
 class LiveViduConnection(TypedDict):
-    """The RTC channel the browser joins on Vidu."""
+    """The RTC channel the browser joins on the backup stream."""
 
     rtc: LiveViduRtc
     renderUid: str
@@ -83,14 +83,14 @@ class LiveViduConnection(TypedDict):
 class _LiveConnectionBase(TypedDict):
     provider: str  # "decart" | "vidu"
     model: str
-    token: Optional[str]  # None on Vidu
+    token: Optional[str]  # None on the backup stream
 
 
 class LiveConnection(_LiveConnectionBase, total=False):
     """Media-provider connection details for the end user's browser."""
 
-    vidu: LiveViduConnection  # Vidu only
-    backup: Optional[str]  # "vidu" when a Decart session may switch to the Vidu backup
+    vidu: LiveViduConnection  # backup stream only
+    backup: Optional[str]  # "vidu" when the session may switch to the backup stream
 
 
 class LiveSession(TypedDict):
@@ -130,6 +130,30 @@ class LiveSessionStart(TypedDict):
     garment: Optional[LiveSessionGarment]
 
 
+class TryOnWebhookData(TypedDict):
+    """``data`` of a ``tryon.completed`` or ``tryon.failed`` webhook event: the job's status."""
+
+    jobId: str
+    status: str  # "completed" | "failed"
+    output: List[str]
+    # Why the job failed, as plain text; None otherwise.
+    error: Optional[str]
+
+
+class WebhookEvent(TypedDict):
+    """A webhook event, as ``verify_webhook`` returns it.
+
+    ``type`` is "tryon.completed", "tryon.failed" or "webhook.test". For the try-on events ``data`` is a
+    ``TryOnWebhookData``; for the test event it holds a ``message``. ``id`` is the same on every retry: skip ids
+    you already handled.
+    """
+
+    id: str
+    type: str
+    created_at: str
+    data: Dict[str, Any]
+
+
 __all__ = [
     "Status",
     "Credits",
@@ -141,4 +165,6 @@ __all__ = [
     "LiveSession",
     "LiveSessionPage",
     "LiveSessionStart",
+    "TryOnWebhookData",
+    "WebhookEvent",
 ]

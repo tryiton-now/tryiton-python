@@ -19,7 +19,10 @@ from .types import (
     LiveSession,
     LiveSessionPage,
     LiveSessionStart,
+    TryOnWebhookData,
+    WebhookEvent,
 )
+from .webhooks import WEBHOOK_VERIFICATION_FAILED, verify_webhook
 
 __all__ = [
     "TryItOn",
@@ -35,6 +38,10 @@ __all__ = [
     "LiveSession",
     "LiveSessionPage",
     "LiveSessionStart",
+    "TryOnWebhookData",
+    "WebhookEvent",
+    "verify_webhook",
+    "WEBHOOK_VERIFICATION_FAILED",
 ]
 # Single source of the SDK version (sent in the User-Agent); keep it equal to pyproject.toml.
-__version__ = "2.4.0"
+__version__ = "2.5.0"

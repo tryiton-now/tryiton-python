@@ -150,6 +150,37 @@ while True:
 Filters (all optional keywords): `limit` (1-100, default 20), `cursor`, `status` (`"active"` | `"ended"`),
 `end_reason`, `api_key_id` and `refunded=True` (only refunded sessions).
 
+## Webhooks
+
+Set up an endpoint in the dashboard and we POST a signed `tryon.completed` or `tryon.failed` event when a job
+finishes, so you don't have to poll. `verify_webhook` checks the signature and returns the event. Pass the **raw**
+body: parsed and re-serialized JSON doesn't verify.
+
+```python
+import os
+
+from flask import Flask, request
+from tryiton import TryItOnError, verify_webhook
+
+app = Flask(__name__)
+
+
+@app.post("/webhooks/tryiton")
+def tryiton_webhook():
+    try:
+        event = verify_webhook(request.get_data(), request.headers, os.environ["TRYITON_WEBHOOK_SECRET"])
+    except TryItOnError:
+        return "", 400
+
+    if event["type"] == "tryon.completed":
+        print(event["data"]["jobId"], event["data"]["output"])
+    return "", 200
+```
+
+It raises `TryItOnError` with `error_name` `"WebhookVerificationFailed"` when a header is missing, the timestamp is
+more than 5 minutes off (`tolerance_seconds` changes that), no signature matches or the body isn't JSON. `headers`
+can be any mapping, a WSGI environ included. See the [webhooks guide](https://docs.tryiton.now/docs/guides/webhooks).
+
 ## Error handling
 
 All failures raise `TryItOnError`, which carries the HTTP status code and the API error name.
