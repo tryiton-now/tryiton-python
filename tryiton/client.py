@@ -15,12 +15,14 @@ DEFAULT_BASE_URL = "https://tryiton.now/api/v1"
 
 # Supported `haircut` values for hairstyle try-on.
 HAIRCUTS = [
-    "Afro", "BobCut", "BowlCut", "BoxBraids", "BuzzCut", "Chignon", "CombOver",
-    "CornrowBraids", "CurlyBob", "CurlyShag", "DoubleBun", "Dreadlocks", "FauxHawk",
-    "FishtailBraid", "LongCurly", "LongHairTiedUp", "LongHimeCut", "LongStraight",
-    "LongTwintails", "LongWavy", "LongWavyCurtainBangs", "ManBun", "MessyTousled",
-    "PixieCut", "Pompadour", "Ponytail", "ShortCurlyPixie", "ShortTwintails",
-    "ShoulderLengthHair", "Spiky", "TexturedFringe", "TwinBraids", "Updo", "WavyShag",
+    "Afro", "BobCut", "BowlCut", "BoxBraids", "ButterflyCut", "BuzzCut", "Chignon",
+    "CombOver", "CornrowBraids", "CurlyBob", "CurlyShag", "DoubleBun", "Dreadlocks",
+    "FauxHawk", "FishtailBraid", "FrenchBob", "LongCurly", "LongHairTiedUp",
+    "LongHimeCut", "LongStraight", "LongTwintails", "LongWavy", "LongWavyCurtainBangs",
+    "LowTaperFade", "ManBun", "MessyTousled", "MiddlePart", "ModernMullet", "PixieCut",
+    "Pompadour", "Ponytail", "ShortCurlyPixie", "ShortTwintails", "ShoulderLengthHair",
+    "SlickBack", "Spiky", "TexturedCrop", "TexturedFringe", "TwinBraids", "Updo",
+    "WavyShag", "WolfCut",
 ]
 
 
