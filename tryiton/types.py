@@ -97,7 +97,9 @@ class LiveConnection(_LiveConnectionBase, total=False):
 
     vidu: LiveViduConnection  # primary stream only
     ikawn: LiveIkawnConnection  # backup stream only
-    backup: Optional[str]  # "ikawn" when the session may switch to the backup stream
+    # "ikawn" on a session that started on the primary stream. None on one that started on the
+    # backup stream, which can still fail over to the primary stream.
+    backup: Optional[str]
 
 
 class LiveSession(TypedDict):
