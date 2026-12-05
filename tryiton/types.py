@@ -74,23 +74,30 @@ class LiveViduRtc(TypedDict):
 
 
 class LiveViduConnection(TypedDict):
-    """The RTC channel the browser joins on the backup stream."""
+    """The RTC channel the browser joins on the primary stream."""
 
     rtc: LiveViduRtc
     renderUid: str
 
 
+class LiveIkawnConnection(TypedDict):
+    """The backup stream's session. Pass it on to the browser unchanged."""
+
+    session: Dict[str, Any]
+
+
 class _LiveConnectionBase(TypedDict):
-    provider: str  # "decart" | "vidu"
+    provider: str  # "vidu" (primary stream) | "ikawn" (backup stream)
     model: str
-    token: Optional[str]  # None on the backup stream
+    token: Optional[str]  # always None now
 
 
 class LiveConnection(_LiveConnectionBase, total=False):
     """Media-provider connection details for the end user's browser."""
 
-    vidu: LiveViduConnection  # backup stream only
-    backup: Optional[str]  # "vidu" when the session may switch to the backup stream
+    vidu: LiveViduConnection  # primary stream only
+    ikawn: LiveIkawnConnection  # backup stream only
+    backup: Optional[str]  # "ikawn" when the session may switch to the backup stream
 
 
 class LiveSession(TypedDict):
