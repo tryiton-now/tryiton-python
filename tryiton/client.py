@@ -278,16 +278,25 @@ class TryItOn:
         ``garment``). Send it to the browser unchanged; it streams with
         ``connectLiveTryOn`` from the `tryiton-live` npm package.
 
-        `garment_id` is a prepared garment to start with. `max_seconds` caps the
+        `garment_id` is a prepared garment to start with. The primary stream
+        needs one at start. Without it, only the backup stream can start the
+        session, so send `providers` with "ikawn" in it. `max_seconds` caps the
         session (10 to the account's maxSeconds). `end_user_id` is your id for
         the end user: one stream per end user, a restart ends the previous one.
-        `allowed_origin` locks the media token to your site, e.g.
-        "https://shop.example.com". `providers` is what the browser client
-        can play. Send ``["vidu", "ikawn"]`` with tryiton-live 0.5+ (its
-        LIVE_PROVIDERS): the session starts on the primary stream, or on the
-        backup while the primary is down, and can fail over to the other. Left
-        out, the session starts on the primary stream. Codes the server
-        doesn't serve any more are ignored, so an older list still works.
+
+        `providers` is what the browser client can play. Send
+        ``["vidu", "ikawn"]``, tryiton-live's LIVE_PROVIDERS (0.5+): the session
+        starts on the primary stream, or on the backup while the primary is
+        down, and can fail over to the other. Left out, the session starts on the primary
+        stream only, but a tryiton-live 0.5+ browser can still move it to the
+        backup if the primary fails to connect. Codes the server no longer
+        serves are ignored, so a list holding only a retired code acts like
+        leaving `providers` out: it doesn't turn the backup off. With no
+        `garment_id` and no "ikawn" in `providers`, the start fails with 503
+        ``LiveTryonUnavailable``.
+
+        `allowed_origin` is still accepted and checked, but it has no effect
+        now: the stream credentials are scoped to the session.
         """
         body = {
             "garment_id": garment_id,

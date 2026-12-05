@@ -98,8 +98,8 @@ garment = client.prepare_live_garment(product_image_url, category="clothing", su
 # When a shopper opens live try-on. Return `start` to the browser as-is (e.g. as JSON):
 start = client.start_live_session(
     garment_id=garment["id"],
-    end_user_id=shopper_id,                     # one stream per end user
-    allowed_origin="https://shop.example.com",  # locks the media token to your site
+    end_user_id=shopper_id,       # one stream per end user
+    providers=["vidu", "ikawn"],  # tryiton-live's LIVE_PROVIDERS (0.5+)
 )
 
 client.get_live_session(start["session"]["id"])   # {"status", "seconds", "creditsCharged", "refunded", ...}
