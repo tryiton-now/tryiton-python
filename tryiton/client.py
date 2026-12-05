@@ -283,11 +283,11 @@ class TryItOn:
         the end user: one stream per end user, a restart ends the previous one.
         `allowed_origin` locks the media token to your site, e.g.
         "https://shop.example.com". `providers` is what the browser client
-        can play, "decart" (the primary stream) included. Left out, the
-        session starts on the primary stream with the backup ("vidu") during
-        connect. ``["decart", "vidu"]`` (tryiton-live 0.4+) may also start on
-        the backup while the primary stream is down. ``["decart"]``: primary
-        stream only, no backup.
+        can play. Send ``["vidu", "ikawn"]`` with tryiton-live 0.5+ (its
+        LIVE_PROVIDERS): the session starts on the primary stream, or on the
+        backup while the primary is down, and can fail over to the other. Left
+        out, the session starts on the primary stream. Codes the server
+        doesn't serve any more are ignored, so an older list still works.
         """
         body = {
             "garment_id": garment_id,
