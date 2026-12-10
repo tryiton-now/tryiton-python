@@ -116,3 +116,29 @@ def test_typed_responses_are_plain_dicts(make_client):
     result = client.prepare_live_garment("https://example.com/shirt.jpg")
     assert type(result) is dict
     assert result == garment
+
+
+def _error_reply(**error):
+    return {"status": 429, "body": {"ok": False, "error": {"name": "OutOfCredits", "message": "No credits.", **error}}}
+
+
+def test_error_code_is_the_envelopes_code(make_client):
+    client, _ = make_client([_error_reply(code="OUT_OF_CREDITS")])
+    with pytest.raises(TryItOnError) as info:
+        client.get_credits()
+    assert info.value.code == "OUT_OF_CREDITS"
+    assert info.value.error_name == "OutOfCredits"
+
+
+@pytest.mark.parametrize("extra", [{}, {"code": 42}, {"code": None}])
+def test_error_code_is_none_without_a_string_code(make_client, extra):
+    client, _ = make_client([_error_reply(**extra)])
+    with pytest.raises(TryItOnError) as info:
+        client.get_credits()
+    assert info.value.code is None
+
+
+def test_error_code_defaults_to_none_for_sdk_raised_errors():
+    assert TryItOnError("boom").code is None
+    assert TryItOnError("boom", status=500, error_name="X").code is None
+    assert TryItOnError("boom", code="TRYON_FAILED").code == "TRYON_FAILED"

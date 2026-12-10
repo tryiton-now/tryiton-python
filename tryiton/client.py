@@ -32,12 +32,23 @@ class TryItOnError(Exception):
     Attributes:
         status: HTTP status code, or None for a runtime job failure.
         error_name: The API error name, e.g. "OutOfCredits" or "ProcessingError".
+        code: The API's stable error code, e.g. "OUT_OF_CREDITS", or None when the response has
+            none. Optional on the wire and the same in every language: branch on it, not on
+            the message, which may be translated.
     """
 
-    def __init__(self, message: str, *, status: Optional[int] = None, error_name: Optional[str] = None):
+    def __init__(
+        self,
+        message: str,
+        *,
+        status: Optional[int] = None,
+        error_name: Optional[str] = None,
+        code: Optional[str] = None,
+    ):
         super().__init__(message)
         self.status = status
         self.error_name = error_name
+        self.code = code
 
 
 class TryItOn:
@@ -406,10 +417,12 @@ class TryItOn:
             api_error: Dict[str, Any] = error if isinstance(error, dict) else {}
             top_message = data.get("message") if isinstance(data.get("message"), str) else None
             top_name = error if isinstance(error, str) else None
+            code = api_error.get("code")
             raise TryItOnError(
                 api_error.get("message") or top_message or f"HTTP {resp.status_code}",
                 status=resp.status_code,
                 error_name=api_error.get("name") or top_name,
+                code=code if isinstance(code, str) else None,
             )
 
         return data
