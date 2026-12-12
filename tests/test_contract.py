@@ -107,6 +107,8 @@ def assert_request(prepared, expected):
 def assert_error(err, expected):
     assert err.status == expected["status"]
     assert err.error_name == expected["errorName"]
+    if "errorCode" in expected:
+        assert err.code == expected["errorCode"]
     if "messageAnyOf" in expected:
         assert str(err) in expected["messageAnyOf"]
     else:

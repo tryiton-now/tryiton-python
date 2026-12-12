@@ -199,7 +199,8 @@ can be any mapping, a WSGI environ included. See the [webhooks guide](https://do
 
 ## Error handling
 
-All failures raise `TryItOnError`, which carries the HTTP status code and the API error name.
+All failures raise `TryItOnError`, which carries the HTTP status code, the API error name and, when the API sends
+one, a stable error `code`.
 
 ```python
 from tryiton import TryItOn, TryItOnError
@@ -208,7 +209,11 @@ try:
     client.try_on_fashion(...)
 except TryItOnError as err:
     print(err.status, err.error_name, str(err))  # e.g. 429, "OutOfCredits"
+    if err.code == "OUT_OF_CREDITS":
+        ...  # `code` is optional (None when absent) and the same in every language
 ```
+
+Branch on `error_name` or `code`, not on the message: the message is for people and may be translated.
 
 ## Typing
 
