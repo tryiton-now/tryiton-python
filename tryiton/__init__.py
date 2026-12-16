@@ -50,4 +50,4 @@ __all__ = [
     "WEBHOOK_VERIFICATION_FAILED",
 ]
 # Single source of the SDK version (sent in the User-Agent); keep it equal to pyproject.toml.
-__version__ = "2.8.0"
+__version__ = "2.9.0"
