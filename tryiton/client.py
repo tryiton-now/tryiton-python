@@ -9,7 +9,16 @@ from urllib.parse import quote, urlencode
 
 import requests
 
-from .types import Credits, LiveConfig, LiveGarment, LiveSession, LiveSessionPage, LiveSessionStart, Status
+from .types import (
+    Credits,
+    LiveConfig,
+    LiveGarment,
+    LiveReference,
+    LiveSession,
+    LiveSessionPage,
+    LiveSessionStart,
+    Status,
+)
 
 DEFAULT_BASE_URL = "https://tryiton.now/api/v1"
 
@@ -204,7 +213,8 @@ class TryItOn:
         """Live try-on availability and pricing for your account.
 
         Returns a dict with ``enabled``, ``secondsPerCredit``, ``maxSeconds``,
-        ``minCredits`` and ``maxConcurrentSessions``.
+        ``minCredits`` and ``maxConcurrentSessions``, plus ``realtimeEditing``:
+        the switch, price and limits of realtime editing sessions.
         """
         data = self._request("GET", "/live/config")
         return cast(LiveConfig, {k: v for k, v in data.items() if k != "ok"})
@@ -273,10 +283,26 @@ class TryItOn:
         }
         return cast(LiveGarment, self._request("POST", "/live/outfits", body)["outfit"])
 
+    def upload_live_reference(self, image: str) -> LiveReference:
+        """Upload a reference image for realtime editing prompts. Free.
+
+        `image` is a URL or base64 data URL: a cap, a pair of sunglasses, a
+        background. Images that show nudity are refused. The same image again
+        returns the same reference; one unused for 30 days is deleted.
+
+        Returns the reference dict (``id``, ``width``, ``height``,
+        ``createdAt``). Name it in a prompt as ``<Image1>`` or ``<Image2>`` and
+        pass its ``id`` in start_live_session's `images`.
+        """
+        data = self._request("POST", "/live/references", {"image": image})
+        return cast(LiveReference, data["reference"])
+
     def start_live_session(
         self,
         *,
         garment_id: Optional[str] = None,
+        prompt: Optional[str] = None,
+        images: Optional[List[str]] = None,
         max_seconds: Optional[int] = None,
         end_user_id: Optional[str] = None,
         allowed_origin: Optional[str] = None,
@@ -286,12 +312,21 @@ class TryItOn:
 
         Returns the full response body (``session``, ``clientSecret``,
         ``connection``, ``secondsPerCredit``, ``maxSeconds``, ``secondsLeft``,
-        ``garment``). Send it to the browser unchanged; it streams with
-        ``connectLiveTryOn`` from the `tryiton-live` npm package.
+        ``garment``, and ``edit`` for a realtime editing session). Send it to
+        the browser unchanged; it streams with ``connectLiveTryOn`` from the
+        `tryiton-live` npm package.
 
         `garment_id` is a prepared garment to start with. The primary stream
         needs one at start. Without it, only the backup stream can start the
-        session, so send `providers` with "ikawn" in it. `max_seconds` caps the
+        session, so send `providers` with "ikawn" in it. Not with `prompt`.
+
+        Realtime editing: send `prompt` instead of `garment_id`, e.g. "turn the
+        background into a neon city street". It is checked first: a prompt that
+        isn't allowed fails with 422 ``PromptBlocked`` and holds nothing.
+        `images` is up to 2 reference ids from upload_live_reference, named in
+        the prompt as ``<Image1>`` and ``<Image2>``; only with `prompt`.
+
+        `max_seconds` caps the
         session (10 to the account's maxSeconds). `end_user_id` is your id for
         the end user: one stream per end user, a restart ends the previous one.
 
@@ -311,6 +346,8 @@ class TryItOn:
         """
         body = {
             "garment_id": garment_id,
+            "prompt": prompt,
+            "images": images,
             "max_seconds": max_seconds,
             "end_user_id": end_user_id,
             "allowed_origin": allowed_origin,

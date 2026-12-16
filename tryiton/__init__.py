@@ -12,6 +12,9 @@ from .types import (
     Status,
     Credits,
     LiveConfig,
+    LiveEditConfig,
+    LiveEditInput,
+    LiveReference,
     LiveGarment,
     LiveGarmentInput,
     LiveSessionGarment,
@@ -31,6 +34,9 @@ __all__ = [
     "Status",
     "Credits",
     "LiveConfig",
+    "LiveEditConfig",
+    "LiveEditInput",
+    "LiveReference",
     "LiveGarment",
     "LiveGarmentInput",
     "LiveSessionGarment",
@@ -44,4 +50,4 @@ __all__ = [
     "WEBHOOK_VERIFICATION_FAILED",
 ]
 # Single source of the SDK version (sent in the User-Agent); keep it equal to pyproject.toml.
-__version__ = "2.7.0"
+__version__ = "2.8.0"

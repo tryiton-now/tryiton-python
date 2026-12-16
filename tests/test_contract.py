@@ -30,6 +30,7 @@ METHODS = {
     "prepareLiveGarment": "prepare_live_garment",
     "prepareLiveOutfit": "prepare_live_outfit",
     "startLiveSession": "start_live_session",
+    "uploadLiveReference": "upload_live_reference",
     "getLiveSession": "get_live_session",
     "listLiveSessions": "list_live_sessions",
     "stopLiveSession": "stop_live_session",
@@ -69,6 +70,9 @@ PARAMS = {
     "endReason": "end_reason",
     "apiKeyId": "api_key_id",
     "refunded": "refunded",
+    "prompt": "prompt",
+    "images": "images",
+    "image": "image",
 }
 
 # Extra kwargs per method, so polling cases run instantly.
