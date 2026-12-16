@@ -99,7 +99,7 @@ garment = client.prepare_live_garment(product_image_url, category="clothing", su
 start = client.start_live_session(
     garment_id=garment["id"],
     end_user_id=shopper_id,       # one stream per end user
-    providers=["vidu", "ikawn"],  # tryiton-live's LIVE_PROVIDERS (0.5+)
+    providers=["primary", "backup"],  # tryiton-live's LIVE_PROVIDERS (0.7+)
 )
 
 client.get_live_session(start["session"]["id"])   # {"status", "seconds", "creditsCharged", "refunded", ...}
@@ -160,7 +160,7 @@ start = client.start_live_session(
     prompt="Put the cap from <Image1> on the person and turn the background into a beach at sunset.",
     images=[cap["id"]],
     end_user_id=shopper_id,
-    providers=["vidu", "ikawn"],
+    providers=["primary", "backup"],
 )
 
 # In the browser (tryiton-live 0.6+): await live.setPrompt("Dye the hair pastel pink.")

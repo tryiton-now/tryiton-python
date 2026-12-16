@@ -117,31 +117,36 @@ class LiveViduRtc(TypedDict):
 
 
 class LiveViduConnection(TypedDict):
-    """The RTC channel the browser joins on the primary stream."""
+    """Deprecated: the `stream` of the primary stream, in the older response shape."""
 
     rtc: LiveViduRtc
     renderUid: str
 
 
 class LiveIkawnConnection(TypedDict):
-    """The backup stream's session. Pass it on to the browser unchanged."""
+    """Deprecated: the `stream` of the backup stream, in the older response shape."""
 
     session: Dict[str, Any]
 
 
 class _LiveConnectionBase(TypedDict):
-    provider: str  # "vidu" (primary stream) | "ikawn" (backup stream)
+    provider: str  # "primary" | "backup": the stream the session uses
     model: str
     token: Optional[str]  # always None now
 
 
 class LiveConnection(_LiveConnectionBase, total=False):
-    """Media-provider connection details for the end user's browser."""
+    """Stream connection details for the end user's browser. Send it on unchanged."""
 
-    vidu: LiveViduConnection  # primary stream only
-    ikawn: LiveIkawnConnection  # backup stream only
-    # "ikawn" on a session that started on the primary stream. None on one that started on the
-    # backup stream, which can still fail over to the primary stream.
+    # What the browser joins. Opaque. Present when `providers` held "primary" or "backup".
+    stream: Dict[str, Any]
+    # "backup" on a session that started on the primary stream. None on one that started on the
+    # backup stream, which can still fail over to the primary stream. Present with `stream`.
+    failover: Optional[str]
+    # Deprecated: the response shape of integrations that send no `providers` or older codes.
+    # Use `stream` and `failover`.
+    vidu: LiveViduConnection
+    ikawn: LiveIkawnConnection
     backup: Optional[str]
 
 

@@ -318,7 +318,7 @@ class TryItOn:
 
         `garment_id` is a prepared garment to start with. The primary stream
         needs one at start. Without it, only the backup stream can start the
-        session, so send `providers` with "ikawn" in it. Not with `prompt`.
+        session, so send `providers` with "backup" in it. Not with `prompt`.
 
         Realtime editing: send `prompt` instead of `garment_id`, e.g. "turn the
         background into a neon city street". It is checked first: a prompt that
@@ -331,14 +331,14 @@ class TryItOn:
         the end user: one stream per end user, a restart ends the previous one.
 
         `providers` is what the browser client can play. Send
-        ``["vidu", "ikawn"]``, tryiton-live's LIVE_PROVIDERS (0.5+): the session
+        ``["primary", "backup"]``, tryiton-live's LIVE_PROVIDERS (0.7+): the session
         starts on the primary stream, or on the backup while the primary is
         down, and can fail over to the other. Left out, the session starts on the primary
         stream only, but a tryiton-live 0.5+ browser can still move it to the
         backup if the primary fails to connect. Codes the server no longer
         serves are ignored, so a list holding only a retired code acts like
         leaving `providers` out: it doesn't turn the backup off. With no
-        `garment_id` and no "ikawn" in `providers`, the start fails with 503
+        `garment_id` and no "backup" in `providers`, the start fails with 503
         ``LiveTryonUnavailable``.
 
         `allowed_origin` is still accepted and checked, but it has no effect
