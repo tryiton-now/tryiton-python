@@ -31,14 +31,57 @@ class Credits:
     reserved: int
 
 
-class LiveConfig(TypedDict):
-    """Live try-on availability and pricing, from ``GET /live/config``."""
+class LiveEditConfig(TypedDict):
+    """Realtime editing availability, pricing and limits, as in ``LiveConfig["realtimeEditing"]``."""
 
+    enabled: bool
+    secondsPerCredit: int  # seconds of streaming one credit buys in an edit session
+    maxSeconds: int
+    minCredits: int  # credits needed to start an edit session
+    maxConcurrentSessions: int
+    maxPromptLength: int  # longest prompt, in characters
+    maxImages: int  # most reference images per prompt
+    minSecondsBetweenPrompts: int  # shortest gap between two prompts of one session, in seconds
+
+
+class _LiveConfigBase(TypedDict):
     enabled: bool
     secondsPerCredit: int
     maxSeconds: int
     minCredits: int
     maxConcurrentSessions: int
+
+
+class LiveConfig(_LiveConfigBase, total=False):
+    """Live try-on availability and pricing, from ``GET /live/config``."""
+
+    # Realtime editing (start_live_session with a `prompt`): its own switch, price and limits.
+    realtimeEditing: LiveEditConfig
+
+
+class LiveReference(TypedDict):
+    """A reference image for realtime editing prompts.
+
+    Name it in a prompt as ``<Image1>`` or ``<Image2>`` and pass its ``id`` in `images`.
+    """
+
+    id: str
+    width: Optional[int]
+    height: Optional[int]
+    createdAt: str  # ISO 8601
+
+
+class LiveEditInput(TypedDict):
+    """What applies a realtime edit.
+
+    ``appliedBy`` "server" (primary stream): the stream already changed, the device does
+    nothing. "device": the browser hands ``prompt`` and ``referenceImage`` to its stream
+    (`tryiton-live` does).
+    """
+
+    prompt: str
+    referenceImage: Optional[str]
+    appliedBy: str  # "server" | "device"
 
 
 class LiveGarment(TypedDict):
@@ -102,9 +145,7 @@ class LiveConnection(_LiveConnectionBase, total=False):
     backup: Optional[str]
 
 
-class LiveSession(TypedDict):
-    """A live session's status and usage."""
-
+class _LiveSessionBase(TypedDict):
     id: str
     status: str  # "active" | "ended"
     endReason: Optional[str]
@@ -119,6 +160,14 @@ class LiveSession(TypedDict):
     endedAt: Optional[str]
 
 
+class LiveSession(_LiveSessionBase, total=False):
+    """A live session's status and usage."""
+
+    # "garment" (live try-on) or "edit" (realtime editing). Absent on sessions from before realtime editing.
+    kind: str
+    promptCount: int  # prompts sent to a realtime editing session after its start
+
+
 class LiveSessionPage(TypedDict):
     """One page of ``GET /live/sessions``, newest first."""
 
@@ -126,9 +175,7 @@ class LiveSessionPage(TypedDict):
     nextCursor: Optional[str]  # pass as `cursor` for the next (older) page; None on the last page
 
 
-class LiveSessionStart(TypedDict):
-    """The full ``POST /live/sessions`` response. Send it to the browser unchanged."""
-
+class _LiveSessionStartBase(TypedDict):
     ok: bool
     session: LiveSession
     clientSecret: str
@@ -137,6 +184,12 @@ class LiveSessionStart(TypedDict):
     maxSeconds: int
     secondsLeft: int
     garment: Optional[LiveSessionGarment]
+
+
+class LiveSessionStart(_LiveSessionStartBase, total=False):
+    """The full ``POST /live/sessions`` response. Send it to the browser unchanged."""
+
+    edit: LiveEditInput  # a realtime editing session's first prompt, as the device applies it
 
 
 class TryOnWebhookData(TypedDict):
@@ -167,6 +220,9 @@ __all__ = [
     "Status",
     "Credits",
     "LiveConfig",
+    "LiveEditConfig",
+    "LiveEditInput",
+    "LiveReference",
     "LiveGarment",
     "LiveGarmentInput",
     "LiveSessionGarment",

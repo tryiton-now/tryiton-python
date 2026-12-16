@@ -6,6 +6,20 @@ All notable changes to the `tryiton` Python SDK are documented here. The format 
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-16
+
+Realtime editing (Aurele): a live camera stream steered by a text prompt.
+
+### Added
+
+- `start_live_session(prompt=..., images=[...])`: start a realtime editing session instead of a try-on session. The
+  start response carries `edit`, the first prompt as the device applies it.
+- `upload_live_reference(image)`: upload a reference image for prompts (`<Image1>`, `<Image2>`). Returns a
+  `LiveReference`.
+- `LiveConfig` gains `realtimeEditing` (`LiveEditConfig`): the switch, price and limits of edit sessions.
+- `LiveSession` gains `kind` (`"garment"` | `"edit"`) and `promptCount`. `LiveSessionStart` gains `edit`
+  (`LiveEditInput`).
+
 ## [2.7.0] - 2026-12-12
 
 ### Added
@@ -152,7 +166,8 @@ Live try-on's new backup stream.
 - Initial release: clothing/accessory, hairstyle and tattoo try-on, `get_status`, `get_credits` and the
   `wait_for_result` polling helper.
 
-[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.7.0...HEAD
+[Unreleased]: https://github.com/tryiton-now/tryiton-python/compare/v2.8.0...HEAD
+[2.8.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.7.0...v2.8.0
 [2.7.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.6.0...v2.7.0
 [2.6.0]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.2...v2.6.0
 [2.5.2]: https://github.com/tryiton-now/tryiton-python/compare/v2.5.1...v2.5.2
